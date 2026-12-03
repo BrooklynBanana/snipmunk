@@ -23,10 +23,10 @@ import {
   type Block,
   type ContentBlock,
   type GuideDoc,
-  type Part,
   type PmDoc,
   type StepBlock,
 } from "./model";
+import { asStored, docToParts, partsToDoc } from "./stepText";
 import type { GuideApi } from "./useGuide";
 import { guideImageUrl } from "./urls";
 import { canvasCss, CANVAS } from "./template/css";
@@ -63,24 +63,6 @@ export interface ScreenshotChoice {
   name: string;
   thumb: string;
   load: () => Promise<Blob>;
-}
-
-const partsToDoc = (parts: Part[]): PmDoc => ({
-  type: "doc",
-  content: [{ type: "paragraph", content: parts.filter((p) => p.t).map((p) => ({ type: "text", text: p.t, ...(p.b ? { marks: [{ type: "bold" }] } : {}) })) }],
-});
-
-/** The first paragraph of a rich text as parts (text with or without bold). */
-function docToParts(doc: PmDoc): Part[] {
-  const out: Part[] = [];
-  const walk = (n: unknown) => {
-    const node = n as { type?: string; text?: string; marks?: { type: string }[]; content?: unknown[] };
-    if (node.type === "text" && node.text) out.push({ t: node.text, ...(node.marks?.some((m) => m.type === "bold") ? { b: true } : {}) });
-    else if (node.type === "hardBreak") out.push({ t: " " });
-    node.content?.forEach(walk);
-  };
-  (doc.content?.[0] ? [doc.content[0]] : []).forEach(walk);
-  return out;
 }
 
 /** A description in which nothing is written yet (it takes no room, in the editor as in print). */
@@ -255,7 +237,7 @@ const StepView = memo(function StepView(props: {
   const { block, step, doc, tool, change } = props;
   const patch = useCallback((c: Partial<StepBlock>, key = "") => change((d) => updateBlock<StepBlock>(d, block.id, c), key), [change, block.id]);
   const parts = block.text ?? step?.text;
-  // (the same value until the words change: the text editor compares it with its own)
+  // (the same value until the words change: the text editor takes a new one as a change of its owner's)
   const words = useMemo(() => partsToDoc(parts ?? []), [parts]);
   if (!step) return null;
   const badge = doc.badge === "none" || props.number === undefined ? null : <span className={`badge badge--${doc.badge} gstep__badge`}>{props.number}</span>;
@@ -275,7 +257,7 @@ const StepView = memo(function StepView(props: {
         </button>
         {badge}
         <div className="step__text gstep__text">
-          <RichText mode="step" singleLine value={words}ariaLabel={t("guide.stepText")} onChange={(d) => patch({ text: docToParts(d) }, `text:${block.id}`)} />
+          <RichText mode="step" singleLine value={words} normalize={asStored} ariaLabel={t("guide.stepText")} onChange={(d) => patch({ text: docToParts(d) }, `text:${block.id}`)} />
         </div>
         <span className="gstep__side step__chrome">
           {area !== "default" && (

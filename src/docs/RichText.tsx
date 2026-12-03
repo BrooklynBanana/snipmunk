@@ -15,7 +15,9 @@ import { notify } from "../notify";
 import { editors } from "./editors";
 import type { PmDoc } from "./model";
 import { PageGaps } from "./pageGaps";
+import { oneLine } from "./stepText";
 import { guideImageUrl } from "./urls";
+import { createValueSync } from "./valueSync";
 
 const FONTS = ["Segoe UI", "Calibri", "Arial", "Georgia", "Cambria", "Times New Roman", "Consolas", "Verdana"];
 const SIZES = [10, 12, 14, 16, 18, 20, 24, 28, 32, 40];
@@ -109,17 +111,22 @@ export async function storeImage(f: Blob): Promise<{ name: string; width: number
   return ipc.docAddImage(await fileToBase64(f));
 }
 
-/** ctrl+Enter style helpers are not needed; Enter ends the edit of a single-line step text. */
+/** Enter ends the edit of a single-line step text (with Shift or Ctrl too: it never gets a second line). */
 const SingleLine = Extension.create({
   name: "singleLine",
+  // (ahead of the keys of the line break)
+  priority: 1000,
   addKeyboardShortcuts() {
-    return { Enter: () => (this.editor.view.dom.blur(), true) };
+    const end = () => (this.editor.view.dom.blur(), true);
+    return { Enter: end, "Shift-Enter": end, "Mod-Enter": end };
   },
 });
 
 export interface RichProps {
   value: PmDoc | null;
   onChange: (doc: PmDoc) => void;
+  /** What `value` becomes after `onChange(doc)`, when the owner does not keep the document as it is. */
+  normalize?: (doc: PmDoc) => PmDoc;
   /** "full": the whole toolbar, tables, images; "step": bold and plain text only; "cover": the look of a text (font, size,
    * colour, alignment) without lists, tables and images. */
   mode: "full" | "step" | "cover";
@@ -136,9 +143,17 @@ export function RichText(props: RichProps) {
   const { t } = useT();
   const { mode } = props;
   const [focused, setFocused] = useState(false);
-  const timer = useRef(0);
-  const latest = useRef(props.onChange);
-  latest.current = props.onChange;
+  const latest = useRef(props);
+  latest.current = props;
+  const editorRef = useRef<Editor | null>(null);
+  // What is written goes to the owner, and the owner's value into the editor, without moving the caret.
+  const [sync] = useState(() =>
+    createValueSync({
+      view: () => (editorRef.current && !editorRef.current.isDestroyed ? editorRef.current.view : null),
+      commit: (doc) => latest.current.onChange(doc),
+      normalize: (doc) => latest.current.normalize?.(doc) ?? doc,
+    }),
+  );
   const remote = t("rich.remoteImage");
 
   const extensions = useMemo(() => {
@@ -176,7 +191,10 @@ export function RichText(props: RichProps) {
     content: (props.value ?? undefined) as Content | undefined,
     editorProps: {
       attributes: { class: "rich__editor", "aria-label": props.ariaLabel ?? "" },
-      transformPastedHTML: (html) => (mode === "full" ? sanitizeHtml(html, remote) : simpleHtml(html)),
+      transformPastedHTML: (html) => (mode === "full" ? sanitizeHtml(html, remote) : props.singleLine ? simpleHtml(html).replace(/<br>/g, " ") : simpleHtml(html)),
+      transformPastedText: (text) => (props.singleLine ? oneLine(text) : text),
+      // (an input method's text is taken in a moment after its composition ended)
+      handleDOMEvents: { compositionend: () => (window.setTimeout(() => sync.compositionEnded(), 50), false) },
       handlePaste: (view, event) => {
         const cd = event.clipboardData;
         if (!cd) return false;
@@ -228,14 +246,10 @@ export function RichText(props: RichProps) {
         return true;
       },
     },
-    onUpdate: ({ editor: ed }) => {
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => latest.current(ed.getJSON() as PmDoc), 400);
-    },
+    onUpdate: () => sync.edited(),
     onFocus: () => (setFocused(true), props.onFocusChange?.(true)),
-    onBlur: ({ editor: ed }) => {
-      window.clearTimeout(timer.current);
-      latest.current(ed.getJSON() as PmDoc);
+    onBlur: () => {
+      sync.flush();
       // The toolbar stays while a toolbar control is used (it takes the focus for a moment).
       window.setTimeout(() => {
         if (!rootRef.current?.contains(document.activeElement)) {
@@ -245,18 +259,16 @@ export function RichText(props: RichProps) {
       }, 120);
     },
   });
-  const editorRef = useRef<Editor | null>(null);
   editorRef.current = editor;
   const rootRef = useRef<HTMLDivElement>(null);
 
-  // The editor of another value (undo of the document, another block) is set from outside.
+  // A new value: the echo of what was written here, or a change from outside (undo of the document, "reset text").
   const lastValue = useRef(props.value);
   useEffect(() => {
     if (!editor || props.value === lastValue.current) return;
     lastValue.current = props.value;
-    const cur = JSON.stringify(editor.getJSON());
-    if (props.value && JSON.stringify(props.value) !== cur) editor.commands.setContent(props.value as Content, { emitUpdate: false });
-  }, [editor, props.value]);
+    sync.receive(props.value);
+  }, [editor, props.value, sync]);
 
   useEffect(() => {
     if (!editor) return;
@@ -267,7 +279,7 @@ export function RichText(props: RichProps) {
     };
   }, [editor]);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => () => sync.dispose(), [sync]);
 
   return (
     <div className={`rich${mode === "full" ? " rich--box" : ""}${focused ? " rich--focus" : ""}`} ref={rootRef}>

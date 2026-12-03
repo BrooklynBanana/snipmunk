@@ -3,7 +3,7 @@ import { Table } from "@tiptap/extension-table";
 import { Plugin, PluginKey } from "@tiptap/pm/state";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
 import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tiptap/react";
-import { useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { useT } from "../i18n";
 import { columnWidths, tableWidth, type PmNode as PmJson } from "./export/html";
 
@@ -79,6 +79,13 @@ function ImageView(props: NodeViewProps) {
   const widthCss = a.align === "full" ? "100%" : a.width ? `${a.width}px` : a.nw ? `${a.nw}px` : undefined;
   const free = !!a.height && !crop;
   const update = (c: Partial<ImgAttrs>) => props.updateAttributes(c as Record<string, unknown>);
+  // The alternative text field keeps its own text: the image's attribute comes back a moment later, and a field that is
+  // set from it would put the caret at the end (#4). It is only written while the field is not being typed in.
+  const altField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const el = altField.current;
+    if (el && el !== document.activeElement && el.value !== (a.alt ?? "")) el.value = a.alt ?? "";
+  });
 
   // Resize by a corner: proportional, Shift = free.
   const startResize = (e: RPointerEvent, corner: "nw" | "ne" | "sw" | "se") => {
@@ -178,7 +185,7 @@ function ImageView(props: NodeViewProps) {
               {bar(t("rich.imgFull"), a.align === "full", () => update({ align: "full", height: null }), "▭")}
               <span className="rich__sep" />
               {bar(t("rich.imgCrop"), !!crop, () => (setDraft(crop ?? [0, 0, 1, 1]), setCropping(true)), "⛶")}
-              <input className="gimg__alt" value={a.alt ?? ""} placeholder={t("rich.imgAlt")} aria-label={t("rich.imgAlt")} onChange={(e) => update({ alt: e.target.value })} onMouseDown={(e) => e.stopPropagation()} />
+              <input ref={altField} className="gimg__alt" defaultValue={a.alt ?? ""} placeholder={t("rich.imgAlt")} aria-label={t("rich.imgAlt")} onChange={(e) => update({ alt: e.target.value })} onMouseDown={(e) => e.stopPropagation()} />
               {bar(t("rich.imgDelete"), false, () => props.deleteNode(), "🗑")}
             </>
           )}
