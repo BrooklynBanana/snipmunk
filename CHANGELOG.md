@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/Second-Dawn-Lab/snipmunk/compare/v0.1.2...v0.1.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* keep the cursor in place while editing step texts ([#4](https://github.com/Second-Dawn-Lab/snipmunk/issues/4)) ([6bc433a](https://github.com/Second-Dawn-Lab/snipmunk/commit/6bc433a31b9d00ea367c6a9f9a64812dc9549103))
+
 ## [0.1.2](https://github.com/Second-Dawn-Lab/snipmunk/compare/v0.1.1...v0.1.2) (2026-11-26)
 
 
