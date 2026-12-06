@@ -239,6 +239,8 @@ export const nl: Record<Key, string> = {
   "settings.afterBackground": "Op de achtergrond blijven en een melding tonen",
   "settings.autoCopy": "Elke opname naar het klembord kopiëren",
   "settings.autoCopyDesc": "De laatste opname kun je meteen plakken met Ctrl+V.",
+  "settings.hideAfterCopy": "Snipmunk verbergen na het kopiëren",
+  "settings.hideAfterCopyDesc": "Na Kopiëren of Ctrl+C gaat Snipmunk naar het systeemvak. Staat het uit, dan kun je meerdere opnamen verzamelen en samen kopiëren.",
   "settings.magnifier": "Vergrootglas tonen",
   "settings.magnifierDesc": "Een vergrote weergave naast de aanwijzer tijdens het selecteren, om randen precies te plaatsen.",
   "settings.shortcutChange": "Wijzigen",

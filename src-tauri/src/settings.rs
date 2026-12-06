@@ -44,6 +44,8 @@ pub struct Settings {
     pub after_capture: String,
     /// Put every new capture on the clipboard.
     pub auto_copy_to_clipboard: bool,
+    /// After a successful copy of screenshots, put the main window away to the tray (off: keep collecting and copy several).
+    pub hide_after_copy: bool,
     /// The scrolling screenshot stops at this height (pixels).
     pub scroll_max_height: u32,
     /// Documents mode: what makes a step, "auto" (every click) or "manual" (the step hotkey).
@@ -202,6 +204,7 @@ impl Default for Settings {
             capture_delay: 0,
             after_capture: "front".into(),
             auto_copy_to_clipboard: true,
+            hide_after_copy: false,
             scroll_max_height: 20_000,
             doc_step_mode: "auto".into(),
             doc_step_hotkey: "Ctrl+Alt+S".into(),
@@ -592,6 +595,25 @@ mod tests {
     }
 
     #[test]
+    fn hiding_after_a_copy_is_off_unless_chosen() {
+        // Off for new installs and for files from before the setting: collecting several captures stays the default.
+        assert!(!Settings::default().hide_after_copy);
+        let old: Settings = serde_json::from_str(r#"{"theme":"dark"}"#).unwrap();
+        assert!(!old.hide_after_copy);
+        let mut s = Settings::default();
+        s.merge(serde_json::json!({"hideAfterCopy": true})).unwrap();
+        assert!(s.hide_after_copy);
+        s.merge(serde_json::json!({"theme": "light"})).unwrap();
+        assert!(s.hide_after_copy, "another change keeps the choice");
+        assert!(s
+            .merge(serde_json::json!({"hideAfterCopy": "yes"}))
+            .is_err());
+        s.merge(serde_json::json!({"hideAfterCopy": false}))
+            .unwrap();
+        assert!(!s.hide_after_copy);
+    }
+
+    #[test]
     fn the_recording_settings_are_checked() {
         let mut s = Settings::default();
         assert_eq!(
@@ -712,6 +734,7 @@ mod tests {
             "captureDelay",
             "afterCapture",
             "autoCopyToClipboard",
+            "hideAfterCopy",
             "showMagnifier",
             "lastPenColor",
             "lastOutlineSize",

@@ -28,6 +28,8 @@ export interface Settings {
   /** "front": bring Snipmunk to the front; "background": show a small notification. */
   afterCapture: "front" | "background";
   autoCopyToClipboard: boolean;
+  /** After a successful copy of screenshots, put the main window away to the tray. Off: keep collecting and copy several. */
+  hideAfterCopy: boolean;
   /** The scrolling screenshot stops at this height (pixels). */
   scrollMaxHeight: number;
   /** Documents mode: what makes a step. */
@@ -162,6 +164,7 @@ export const defaultSettings: Settings = {
   captureDelay: 0,
   afterCapture: "front",
   autoCopyToClipboard: true,
+  hideAfterCopy: false,
   scrollMaxHeight: 20000,
   docStepMode: "auto",
   docStepHotkey: "Ctrl+Alt+S",

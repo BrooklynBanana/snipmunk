@@ -32,6 +32,7 @@ Snipmunk only watches the keys, so another program that uses the same combinatio
 | `Ctrl+F` | Search |
 | `Ctrl+O` | Open picture files |
 | `Ctrl+P` | Print |
+| `Ctrl+C` | Copy the selection, or the capture on show, like **Copy** (selected text is copied as text) |
 | `Ctrl+A` | Select all |
 | `Esc` | Clear the selection; with nothing selected, put the window away to the tray |
 | `←` `→` `↑` `↓`, `Page Up`, `Page Down`, `Home`, `End` | Move through the list (`Shift` extends the selection) |

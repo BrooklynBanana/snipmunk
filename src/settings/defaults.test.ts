@@ -26,6 +26,13 @@ describe("defaultSettings", () => {
   });
 });
 
+describe("hide after copying", () => {
+  it("is off by default in the app and in the Rust defaults, so collecting several captures stays the default", () => {
+    expect(defaultSettings.hideAfterCopy).toBe(false);
+    expect(rust).toMatch(/hide_after_copy: false,/);
+  });
+});
+
 describe("copy each capture to the clipboard", () => {
   it("is on by default in the app and in the Rust defaults, for new installs and fresh settings files", () => {
     expect(defaultSettings.autoCopyToClipboard).toBe(true);

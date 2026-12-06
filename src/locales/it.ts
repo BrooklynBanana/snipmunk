@@ -239,6 +239,8 @@ export const it: Record<Key, string> = {
   "settings.afterBackground": "Resta in background e mostra una notifica",
   "settings.autoCopy": "Copia ogni cattura negli appunti",
   "settings.autoCopyDesc": "L’ultima cattura si può incollare subito con Ctrl+V.",
+  "settings.hideAfterCopy": "Nascondi Snipmunk dopo la copia",
+  "settings.hideAfterCopyDesc": "Dopo Copia o Ctrl+C, Snipmunk va nell’area di notifica. Se è disattivato, puoi raccogliere più catture e copiarle insieme.",
   "settings.magnifier": "Mostra la lente",
   "settings.magnifierDesc": "Una vista ingrandita accanto al puntatore durante la selezione, per posizionare con precisione i bordi.",
   "settings.shortcutChange": "Cambia",

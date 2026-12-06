@@ -239,6 +239,8 @@ export const ar: Record<Key, string> = {
   "settings.afterBackground": "البقاء في الخلفية وعرض إشعار",
   "settings.autoCopy": "نسخ كل لقطة إلى الحافظة",
   "settings.autoCopyDesc": "يمكن لصق آخر لقطة فورًا باستخدام Ctrl+V.",
+  "settings.hideAfterCopy": "إخفاء Snipmunk بعد النسخ",
+  "settings.hideAfterCopyDesc": "بعد «نسخ» أو Ctrl+C ينتقل Snipmunk إلى الصينية. عند إيقافه يمكنك جمع عدة لقطات ونسخها معًا.",
   "settings.magnifier": "إظهار المكبّر",
   "settings.magnifierDesc": "عرض مكبّر بجانب المؤشر أثناء التحديد لضبط الحواف بدقة.",
   "settings.shortcutChange": "تغيير",

@@ -339,7 +339,7 @@ export const ipc = {
   closeAction: (action: "background" | "quit", remember: boolean) =>
     call<void>("close_action", { action, remember }),
   onCloseRequested: (cb: () => void) => on<null>("close-requested", cb),
-  /** Put the main window away to the tray (Esc); it never quits. */
+  /** Put the main window away to the tray (Esc, or after a copy when chosen); it never quits. */
   hideMain: () => call<void>("hide_main"),
   setMaximizeRect: (rect: [number, number, number, number]) =>
     call<void>("set_maximize_rect", { rect }),

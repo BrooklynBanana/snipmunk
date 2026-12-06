@@ -238,6 +238,8 @@ export const ur: Record<Key, string> = {
   "settings.afterBackground": "پس منظر میں رہیں اور اطلاع دکھائیں",
   "settings.autoCopy": "ہر کیپچر کلپ بورڈ پر کاپی کریں",
   "settings.autoCopyDesc": "تازہ ترین کیپچر کو فوراً Ctrl+V سے پیسٹ کیا جا سکتا ہے۔",
+  "settings.hideAfterCopy": "کاپی کرنے کے بعد Snipmunk چھپائیں",
+  "settings.hideAfterCopyDesc": "کاپی یا Ctrl+C کے بعد Snipmunk ٹرے میں چلا جاتا ہے۔ بند ہو تو آپ کئی کیپچر جمع کر کے ایک ساتھ کاپی کر سکتے ہیں۔",
   "settings.magnifier": "میگنیفائر دکھائیں",
   "settings.magnifierDesc": "منتخب کرتے وقت پوائنٹر کے پاس بڑا کیا ہوا منظر، تاکہ کنارے ٹھیک جگہ پر رکھے جا سکیں۔",
   "settings.shortcutChange": "تبدیل کریں",

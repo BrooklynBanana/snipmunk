@@ -295,6 +295,9 @@ export function ScreenshotsPage({ settings, set }: PageProps) {
             onChange={(autoCopyToClipboard) => set({ autoCopyToClipboard })}
           />
         </Setting>
+        <Setting id="hideAfterCopy" title={t("settings.hideAfterCopy")} description={t("settings.hideAfterCopyDesc")}>
+          <Switch label={t("settings.hideAfterCopy")} checked={settings.hideAfterCopy} onChange={(hideAfterCopy) => set({ hideAfterCopy })} />
+        </Setting>
         <Setting id="magnifier" title={t("settings.magnifier")} description={t("settings.magnifierDesc")}>
           <Switch
             label={t("settings.magnifier")}

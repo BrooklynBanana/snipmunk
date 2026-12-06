@@ -6,6 +6,7 @@ import { ipc, type Capture, type CmdError, type Group, type Session } from "../i
 import type { CopyMode, Settings } from "../settings/defaults";
 import { copyCaptures, editInPaint, saveCaptures, shareCaptures, type SaveOptions } from "../share/exporter";
 import { printCaptures } from "../share/print";
+import { hidesAfterCopy } from "./copyShortcut";
 
 const messageOf = (e: unknown) => (e as Partial<CmdError> | undefined)?.message ?? String(e);
 
@@ -64,9 +65,15 @@ export function useShareActions(d: ShareDeps) {
         const { session } = deps.current;
         if (!session || captures.length === 0) return;
         const r = await copyCaptures(session, captures, mode);
-        if (r.status === "tooLarge") setTooLarge({ captures, width: r.width, height: r.height });
-        else if (r.limited) deps.current.notify(t("copy.tallLimited"));
+        if (r.status === "tooLarge") {
+          setTooLarge({ captures, width: r.width, height: r.height });
+          return;
+        }
+        if (r.limited) deps.current.notify(t("copy.tallLimited"));
         else deps.current.notify(t("copy.done", { count: captures.length }));
+        // Chosen in the settings (off by default: collecting several captures and copying them together is the usual way).
+        // Always the tray, never the close button's action, which may quit and take the capture shortcut with it.
+        if (hidesAfterCopy(deps.current.settings)) await ipc.hideMain();
       }),
     [job, t],
   );

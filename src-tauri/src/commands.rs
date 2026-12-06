@@ -231,8 +231,8 @@ pub fn close_action(
     Ok(())
 }
 
-/// Esc in the main window: put it away to the tray, whatever the close button does (it never quits, so the shortcuts keep
-/// working).
+/// Esc in the main window, or a copy with "Hide Snipmunk after copying": put it away to the tray, whatever the close button does
+/// (it never quits, so the shortcuts keep working).
 #[tauri::command]
 pub fn hide_main(app: AppHandle) {
     tray::hide_to_tray(&app);

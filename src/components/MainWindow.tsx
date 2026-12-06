@@ -37,6 +37,7 @@ import { SaveDialog } from "./SaveDialog";
 import { Toasts, useToasts, type ToastAction } from "./Toasts";
 import { SearchResults, type SearchHit } from "./SearchResults";
 import { useShareActions } from "./useShareActions";
+import { copiesCaptures, isCopyKey } from "./copyShortcut";
 import {
   activeAfterDeleting,
   deleteTargets,
@@ -122,6 +123,7 @@ export function MainWindow() {
   const shareRef = useRef<ReturnType<typeof useShareActions> | null>(null);
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
+  /** The selection, or the capture on show: what Ctrl+P prints and Ctrl+C copies. */
   const printTargetsRef = useRef<() => Capture[]>(() => []);
   // The group on show is remembered per mode.
   const [groupIds, setGroupIds] = useState<{ image: string | null; recording: string | null }>({ image: null, recording: null });
@@ -132,6 +134,8 @@ export function MainWindow() {
   const [views, setViews] = useState<Record<string, GroupView>>({});
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [copyMode, setCopyMode] = useState<CopyMode>(settings.defaultCopyMode);
+  const copyModeRef = useRef(copyMode);
+  copyModeRef.current = copyMode;
   // Every notice and error is a toast over the content (see Toasts.tsx); nothing pushes the layout down.
   const { toasts, push: pushToast, close: closeToast } = useToasts();
   const setError = useCallback(
@@ -518,6 +522,21 @@ export function MainWindow() {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "a" || e.key === "A")) {
         e.preventDefault();
         applyChange(selectEvery(view.sel, shownIds, currentId));
+        return;
+      }
+      // Ctrl+C copies the selection or the capture on show, like the Copy button (selected text and open dialogs come first).
+      if (isCopyKey(e)) {
+        const copyable = copiesCaptures({
+          kind: settingsRef.current.captureKind,
+          inTextLayer: !!target?.closest(".ocrlayer"),
+          selectedText: window.getSelection()?.toString() ?? "",
+          overlayOpen: menu !== null || document.querySelector('[role="dialog"]') !== null,
+        });
+        const targets = copyable ? printTargetsRef.current() : [];
+        if (targets.length > 0) {
+          e.preventDefault();
+          void shareRef.current?.copy(targets, copyModeRef.current);
+        }
         return;
       }
       if (!e.ctrlKey || e.altKey || !capture) return;

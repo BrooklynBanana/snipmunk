@@ -240,6 +240,8 @@ export const en = {
   "settings.afterBackground": "Stay in the background and show a notification",
   "settings.autoCopy": "Copy each capture to the clipboard",
   "settings.autoCopyDesc": "The latest capture can be pasted with Ctrl+V right away.",
+  "settings.hideAfterCopy": "Hide Snipmunk after copying",
+  "settings.hideAfterCopyDesc": "After Copy or Ctrl+C, Snipmunk goes to the tray. Leave it off to collect several captures and copy them together.",
   "settings.magnifier": "Show the magnifier",
   "settings.magnifierDesc": "A zoomed view next to the pointer while you select, to place edges exactly.",
   "settings.shortcutChange": "Change",

@@ -239,6 +239,8 @@ export const de: Record<Key, string> = {
   "settings.afterBackground": "Im Hintergrund bleiben und eine Benachrichtigung zeigen",
   "settings.autoCopy": "Jede Aufnahme in die Zwischenablage kopieren",
   "settings.autoCopyDesc": "Die letzte Aufnahme lässt sich sofort mit Strg+V einfügen.",
+  "settings.hideAfterCopy": "Snipmunk nach dem Kopieren ausblenden",
+  "settings.hideAfterCopyDesc": "Nach Kopieren oder Strg+C verschwindet Snipmunk in den Infobereich. Lass es aus, um mehrere Aufnahmen zu sammeln und zusammen zu kopieren.",
   "settings.magnifier": "Lupe anzeigen",
   "settings.magnifierDesc": "Eine vergrößerte Ansicht neben dem Mauszeiger bei der Auswahl, um Kanten genau zu setzen.",
   "settings.shortcutChange": "Ändern",
