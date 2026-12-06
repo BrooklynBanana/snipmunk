@@ -33,7 +33,7 @@ Snipmunk only watches the keys, so another program that uses the same combinatio
 | `Ctrl+O` | Open picture files |
 | `Ctrl+P` | Print |
 | `Ctrl+A` | Select all |
-| `Esc` | Clear the selection |
+| `Esc` | Clear the selection; with nothing selected, put the window away to the tray |
 | `←` `→` `↑` `↓`, `Page Up`, `Page Down`, `Home`, `End` | Move through the list (`Shift` extends the selection) |
 | `Enter` | Show the capture and select only it |
 | `F2` | Rename |
@@ -69,7 +69,7 @@ Snipmunk only watches the keys, so another program that uses the same combinatio
 | `Delete` or `Backspace` | Remove the selected marks |
 | Arrow keys (`Shift`: bigger steps) | Move the selected marks |
 | `Enter` | Finish the marks, apply a crop |
-| `Esc` | Cancel, finish, or go back to Select |
+| `Esc` | Cancel, finish, or go back to Select; then put the window away to the tray |
 | `Esc` or `Ctrl+Enter` (typing) | Finish a text box |
 
 In **Text actions**: `Ctrl+A` selects all the text, `Ctrl+C` copies the selection.

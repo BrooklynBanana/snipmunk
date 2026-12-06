@@ -1329,6 +1329,14 @@ export function Editor(props: {
       return;
     }
     if (e.key === "Escape") {
+      const idle =
+        !interaction.current &&
+        !frame.current &&
+        selRef.current.size === 0 &&
+        lockRef.current.live.size === 0 &&
+        latest.current.ui.tool === "select";
+      // Nothing to cancel or finish: Esc goes on to the window (which puts itself away).
+      if (idle) return;
       e.preventDefault();
       e.stopPropagation();
       if (interaction.current) finish(true);

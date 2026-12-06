@@ -231,6 +231,13 @@ pub fn close_action(
     Ok(())
 }
 
+/// Esc in the main window: put it away to the tray, whatever the close button does (it never quits, so the shortcuts keep
+/// working).
+#[tauri::command]
+pub fn hide_main(app: AppHandle) {
+    tray::hide_to_tray(&app);
+}
+
 // --- session ---------------------------------------------------------------
 
 /// Run a change on the session store, then tell every window about the new state.

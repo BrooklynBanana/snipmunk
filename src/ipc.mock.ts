@@ -175,6 +175,7 @@ export async function mockInvoke<T>(cmd: string, args: Record<string, unknown> =
       }
       case "quit_app":
       case "close_action":
+      case "hide_main":
       case "set_maximize_rect":
         return null;
       case "audio_devices":

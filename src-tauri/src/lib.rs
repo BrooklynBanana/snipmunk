@@ -110,6 +110,7 @@ pub fn run() {
             commands::open_settings,
             commands::quit_app,
             commands::close_action,
+            commands::hide_main,
             commands::get_hotkey_status,
             commands::check_shortcut,
             hotkey::shortcut_fired,
