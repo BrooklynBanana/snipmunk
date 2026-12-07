@@ -51,6 +51,8 @@ All captures are in one list on the left. They are saved at once, so they are st
 - **Sort:** newest first, oldest first or your own order. Drag a card to reorder.
 - **Select:** click; `Ctrl`+click adds one; `Shift`+click selects a range; the check boxes do the same. `Ctrl+A` selects all,
   `Esc` clears the selection.
+- **Put the window away:** with nothing selected, `Esc` hides the window in the tray (it does not quit, so the shortcuts keep
+  working). A capture or the tray icon brings it back.
 - **Rename:** `F2`, or right-click → Rename.
 - **Right-click a card** for Rename, Duplicate, Copy, Save and Delete.
 - **Delete:** `Delete`, the trash icon on a card, or **Delete all…**. Snipmunk asks first; deleting cannot be undone.

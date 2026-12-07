@@ -2,6 +2,7 @@ import { useSettings } from "@seconddawn/settings";
 import { Button, Dialog, Icon } from "@seconddawn/ui";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type DropPlan } from "../gallery/fileTypes";
+import { overlayOpen, plainEscape } from "../escapeHide";
 import { dropWhenAway } from "../memory";
 import { dropOcrCache } from "./useOcr";
 import { isGalleryView } from "../gallery/layout";
@@ -460,9 +461,14 @@ export function MainWindow() {
 
   const dialogOpen = pendingDelete !== null || groupToDelete !== null || deletingAll;
 
-  // Keyboard: Del deletes, Ctrl+A selects all, Esc clears the selection, F2 renames, Ctrl+0 / Ctrl++ / Ctrl+- / Ctrl+1
-  // zoom the preview. Not while the user is typing or a dialog is open.
+  // Keyboard: Del deletes, Ctrl+A selects all, Esc clears the selection (and with nothing selected puts the window away), F2
+  // renames, Ctrl+0 / Ctrl++ / Ctrl+- / Ctrl+1 zoom the preview. Not while the user is typing or a dialog is open.
   useEffect(() => {
+    // Was a dialog, menu or popover open when Esc came? Taken before anything else sees the key (and closes one of them).
+    let overlayAtEsc = false;
+    const beforeAll = (e: KeyboardEvent) => {
+      if (e.key === "Escape") overlayAtEsc = overlayOpen();
+    };
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const typing =
@@ -498,6 +504,12 @@ export function MainWindow() {
         applyChange({ selection: clearSelection(), active: undefined });
         return;
       }
+      // Nothing else left for Esc (the picture's tools pass it on only when they have nothing to finish): the window goes away.
+      if (plainEscape(e) && !e.defaultPrevented && !overlayAtEsc && !menu && settingsRef.current.captureKind === "screenshot") {
+        e.preventDefault();
+        void ipc.hideMain();
+        return;
+      }
       if (e.key === "F2" && currentId && !menu) {
         e.preventDefault();
         setRenamingId(currentId);
@@ -524,8 +536,12 @@ export function MainWindow() {
         step();
       }
     };
+    window.addEventListener("keydown", beforeAll, true);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", beforeAll, true);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [askDelete, applyChange, capture, currentId, dialogOpen, menu, shownIds, view.sel, zoom]);
 
   // --- actions on captures ---------------------------------------------------------------------------------------

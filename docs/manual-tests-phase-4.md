@@ -38,6 +38,7 @@ rid of it at once, start a new session with **Delete them** or delete its folder
 - [ ] The check box toggles one card (like Ctrl+click) without changing the preview.
 - [ ] **Ctrl+A** selects every capture of the group (also with the focus on the tab bar, not while typing in a text box). "n selected" is right.
 - [ ] **Esc** clears the selection. Esc inside a dialog or menu only closes that.
+- [ ] With nothing selected, **Esc** puts the window away to the tray (also with "Close: quit" set; Snipmunk keeps running). Not while a dialog, menu, popover or text box has it, not while a tool, a mark or a crop is still open (Esc ends that first), and not in the recording or guide mode. The shortcut or the tray icon brings the window back.
 - [ ] Select two cards in Group 1, switch to Group 2 and select one there, switch back: each group still has its own selection and shown capture.
 - [ ] Delete a selected card, move one to another group, start a new session: the count at the bottom stays correct.
 - [ ] Select all, then switch the view (List, Medium, Large): the selection and the shown capture stay.
