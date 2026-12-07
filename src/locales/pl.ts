@@ -241,6 +241,8 @@ export const pl: Record<Key, string> = {
   "settings.afterBackground": "Zostań w tle i pokaż powiadomienie",
   "settings.autoCopy": "Kopiuj każdy zrzut do schowka",
   "settings.autoCopyDesc": "Ostatni zrzut można od razu wkleić skrótem Ctrl+V.",
+  "settings.hideAfterCopy": "Ukryj Snipmunka po skopiowaniu",
+  "settings.hideAfterCopyDesc": "Po Kopiuj lub Ctrl+C Snipmunk chowa się do zasobnika. Gdy jest wyłączone, możesz zebrać kilka zrzutów i skopiować je razem.",
   "settings.magnifier": "Pokaż lupę",
   "settings.magnifierDesc": "Powiększony widok obok wskaźnika podczas zaznaczania, aby dokładnie ustawić krawędzie.",
   "settings.shortcutChange": "Zmień",

@@ -94,7 +94,11 @@ Colours and sizes are in the small arrow next to each tool:
 2. Choose the **copy mode** at the bottom.
 3. Click **Copy** and paste (`Ctrl+V`) into a document, a chat or an e-mail.
 
-With nothing selected, **Copy** takes the capture you see.
+With nothing selected, **Copy** takes the capture you see. `Ctrl+C` in the list does the same as **Copy**.
+
+To copy one capture and get straight back to work, switch on **Hide Snipmunk after copying** in **Settings → Screenshots**: after
+**Copy**, the card menu's Copy or `Ctrl+C`, the window goes to the tray (it does not quit, so the capture shortcut keeps working).
+It is off by default, so you can collect several captures and copy them together.
 
 ![Three captures selected, the copy mode set to Grid and the buttons Save 3 and Copy 3](../media/select-and-copy.png)
 

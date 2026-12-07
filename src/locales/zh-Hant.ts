@@ -234,6 +234,8 @@ export const zhHant: Record<Key, string> = {
   "settings.afterBackground": "保持在背景並顯示通知",
   "settings.autoCopy": "將每張擷取畫面複製到剪貼簿",
   "settings.autoCopyDesc": "最新的擷取畫面可以立即用 Ctrl+V 貼上。",
+  "settings.hideAfterCopy": "複製後隱藏 Snipmunk",
+  "settings.hideAfterCopyDesc": "按下「複製」或 Ctrl+C 後，Snipmunk 會隱藏到系統匣。關閉時可以先收集多張擷取畫面，再一起複製。",
   "settings.magnifier": "顯示放大鏡",
   "settings.magnifierDesc": "選取時在指標旁顯示放大檢視，以便精確對齊邊緣。",
   "settings.shortcutChange": "變更",

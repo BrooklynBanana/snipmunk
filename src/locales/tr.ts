@@ -239,6 +239,8 @@ export const tr: Record<Key, string> = {
   "settings.afterBackground": "Arka planda kal ve bildirim göster",
   "settings.autoCopy": "Her yakalamayı panoya kopyala",
   "settings.autoCopyDesc": "Son yakalama hemen Ctrl+V ile yapıştırılabilir.",
+  "settings.hideAfterCopy": "Kopyaladıktan sonra Snipmunk'ı gizle",
+  "settings.hideAfterCopyDesc": "Kopyala veya Ctrl+C sonrasında Snipmunk tepsiye geçer. Kapalıyken birden çok görüntüyü toplayıp birlikte kopyalayabilirsiniz.",
   "settings.magnifier": "Büyüteci göster",
   "settings.magnifierDesc": "Seçim sırasında imlecin yanında büyütülmüş bir görünüm; kenarları tam yerleştirmek için.",
   "settings.shortcutChange": "Değiştir",

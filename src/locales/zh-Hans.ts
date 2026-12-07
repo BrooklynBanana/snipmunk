@@ -234,6 +234,8 @@ export const zhHans: Record<Key, string> = {
   "settings.afterBackground": "保持在后台并显示通知",
   "settings.autoCopy": "将每张截图复制到剪贴板",
   "settings.autoCopyDesc": "最新的截图可以立即用 Ctrl+V 粘贴。",
+  "settings.hideAfterCopy": "复制后隐藏 Snipmunk",
+  "settings.hideAfterCopyDesc": "点击“复制”或按 Ctrl+C 后，Snipmunk 会隐藏到托盘。关闭时可以先收集多张截图，再一起复制。",
   "settings.magnifier": "显示放大镜",
   "settings.magnifierDesc": "选择时在指针旁显示放大视图，以便精确对齐边缘。",
   "settings.shortcutChange": "更改",

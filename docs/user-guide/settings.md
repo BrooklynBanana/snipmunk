@@ -26,6 +26,7 @@ Open **⋯ → Settings** (or **Settings** in the tray menu). The search box fin
 | Default delay | None, 3, 5 or 10 seconds | None |
 | After a capture | Bring Snipmunk to the front, or stay in the background with a notification | Front |
 | Copy each capture to the clipboard | Paste the latest capture at once | On |
+| Hide Snipmunk after copying | After Copy or `Ctrl+C`, put the window away to the tray | Off |
 | Show the magnifier | A zoomed view while you select | On |
 | Save each screenshot automatically | Also save every new capture as a file | Off |
 | Screenshot folder, File names | Where and how automatic saving writes (shown when it is on) | Pictures\Snipmunk |

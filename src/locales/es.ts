@@ -239,6 +239,8 @@ export const es: Record<Key, string> = {
   "settings.afterBackground": "Quedarse en segundo plano y mostrar una notificación",
   "settings.autoCopy": "Copiar cada captura al portapapeles",
   "settings.autoCopyDesc": "La última captura se puede pegar enseguida con Ctrl+V.",
+  "settings.hideAfterCopy": "Ocultar Snipmunk después de copiar",
+  "settings.hideAfterCopyDesc": "Tras Copiar o Ctrl+C, Snipmunk pasa a la bandeja. Desactivado, puedes reunir varias capturas y copiarlas juntas.",
   "settings.magnifier": "Mostrar la lupa",
   "settings.magnifierDesc": "Una vista ampliada junto al puntero mientras seleccionas, para colocar los bordes con precisión.",
   "settings.shortcutChange": "Cambiar",

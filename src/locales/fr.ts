@@ -239,6 +239,8 @@ export const fr: Record<Key, string> = {
   "settings.afterBackground": "Rester en arrière-plan et afficher une notification",
   "settings.autoCopy": "Copier chaque capture dans le presse-papiers",
   "settings.autoCopyDesc": "La dernière capture peut être collée aussitôt avec Ctrl+V.",
+  "settings.hideAfterCopy": "Masquer Snipmunk après la copie",
+  "settings.hideAfterCopyDesc": "Après Copier ou Ctrl+C, Snipmunk passe dans la zone de notification. Désactivé, on peut réunir plusieurs captures et les copier ensemble.",
   "settings.magnifier": "Afficher la loupe",
   "settings.magnifierDesc": "Une vue agrandie près du pointeur pendant la sélection, pour placer les bords avec précision.",
   "settings.shortcutChange": "Modifier",

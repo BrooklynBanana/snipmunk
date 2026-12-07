@@ -52,6 +52,7 @@ export const INDEX: SettingEntry[] = [
   { id: "docGuidesDir", tab: "documents", title: "settings.docGuidesDir", desc: "settings.docGuidesDirDesc" },
   { id: "docCountdown", tab: "documents", title: "settings.docCountdown", desc: "settings.docCountdownDesc" },
   { id: "autoCopy", tab: "screenshots", title: "settings.autoCopy", desc: "settings.autoCopyDesc" },
+  { id: "hideAfterCopy", tab: "screenshots", title: "settings.hideAfterCopy", desc: "settings.hideAfterCopyDesc" },
   { id: "autoSave", tab: "screenshots", title: "settings.autoSave", desc: "settings.autoSaveDesc" },
   { id: "autoSaveNaming", tab: "screenshots", title: "settings.autoSaveNaming", desc: "settings.autoSaveNaming" },
   { id: "autoSaveDir", tab: "screenshots", title: "settings.autoSaveDir", desc: "settings.autoSaveDirDesc" },
